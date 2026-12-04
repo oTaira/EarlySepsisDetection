@@ -1,0 +1,153 @@
+{
+  "rule": "ICULOS at or below the boundary uses the window-tree score; later hours use Signature",
+  "boundaries": [
+    {
+      "boundary": 0.0,
+      "tree_threshold": NaN,
+      "signature_threshold": -0.00122176599688828,
+      "early_hours": 0,
+      "dev_utility": 0.39467390031549143
+    },
+    {
+      "boundary": 6.0,
+      "tree_threshold": 0.505601110458374,
+      "signature_threshold": 0.0034997676154599738,
+      "early_hours": 33448,
+      "dev_utility": 0.39716560633803544
+    },
+    {
+      "boundary": 9.0,
+      "tree_threshold": 0.4866576025485992,
+      "signature_threshold": 0.002272893115878105,
+      "early_hours": 51483,
+      "dev_utility": 0.4008274462350213
+    },
+    {
+      "boundary": 12.0,
+      "tree_threshold": 0.47731180644035337,
+      "signature_threshold": 0.014324673436582088,
+      "early_hours": 69299,
+      "dev_utility": 0.4034456110219057
+    },
+    {
+      "boundary": 18.0,
+      "tree_threshold": 0.47697119092941287,
+      "signature_threshold": 0.02051808498799801,
+      "early_hours": 103530,
+      "dev_utility": 0.4004332383589527
+    },
+    {
+      "boundary": 24.0,
+      "tree_threshold": 0.4774226605892181,
+      "signature_threshold": 0.02131269566714763,
+      "early_hours": 133781,
+      "dev_utility": 0.39960813395245315
+    },
+    {
+      "boundary": 36.0,
+      "tree_threshold": 0.4700255498886109,
+      "signature_threshold": 0.0002660871425177856,
+      "early_hours": 182179,
+      "dev_utility": 0.396861168572509
+    },
+    {
+      "boundary": 48.0,
+      "tree_threshold": 0.4637693545818329,
+      "signature_threshold": 0.0003996572495670972,
+      "early_hours": 211928,
+      "dev_utility": 0.3960188907536505
+    },
+    {
+      "boundary": 72.0,
+      "tree_threshold": 0.466090562582016,
+      "signature_threshold": 0.01008076686412096,
+      "early_hours": 222923,
+      "dev_utility": 0.39259201436339847
+    },
+    {
+      "boundary": 336.0,
+      "tree_threshold": 0.46617110133171086,
+      "signature_threshold": NaN,
+      "early_hours": 232942,
+      "dev_utility": 0.3931837164820329
+    }
+  ],
+  "selected": {
+    "boundary": 12.0,
+    "tree_threshold": 0.47731180644035337,
+    "signature_threshold": 0.014324673436582088,
+    "early_hours": 69299,
+    "dev_utility": 0.4034456110219057
+  },
+  "tie_break": "closest boundary to 9 hours, then the earlier boundary",
+  "dev": {
+    "utility": 0.40344561102220916,
+    "hour_sensitivity": 0.6241977656287141,
+    "fp_per_100_nonseptic_hours": 9.691952196639038,
+    "patients": 6053
+  },
+  "test": {
+    "utility": 0.3994813942273498,
+    "hour_sensitivity": 0.6197929207801589,
+    "fp_per_100_nonseptic_hours": 9.960775968388623,
+    "patients": 6048
+  },
+  "hospitals": {
+    "dev": {
+      "A": {
+        "utility": 0.3956122901488755,
+        "hour_sensitivity": 0.6284937888198758,
+        "fp_per_100_nonseptic_hours": 12.780836040382034,
+        "patients": 3052
+      },
+      "B": {
+        "utility": 0.4160166734444892,
+        "hour_sensitivity": 0.6174126302881667,
+        "fp_per_100_nonseptic_hours": 6.626709519259538,
+        "patients": 3001
+      }
+    },
+    "test": {
+      "A": {
+        "utility": 0.4104512368930062,
+        "hour_sensitivity": 0.6414872798434442,
+        "fp_per_100_nonseptic_hours": 12.91644016463462,
+        "patients": 3048
+      },
+      "B": {
+        "utility": 0.3814878206600003,
+        "hour_sensitivity": 0.5851063829787234,
+        "fp_per_100_nonseptic_hours": 7.025880765338089,
+        "patients": 3000
+      }
+    },
+    "train": {
+      "A": {
+        "utility": 0.526073793343789,
+        "hour_sensitivity": 0.7372761349437734,
+        "fp_per_100_nonseptic_hours": 11.29517726738935,
+        "patients": 14236
+      },
+      "B": {
+        "utility": 0.4997904671273496,
+        "hour_sensitivity": 0.6873261819626539,
+        "fp_per_100_nonseptic_hours": 6.262610505487558,
+        "patients": 13999
+      }
+    }
+  },
+  "signature_dev_utility": 0.3946739003161482,
+  "trees_dev_utility": 0.39206822528394775,
+  "signature_trees_blend_dev_utility": 0.4080387182389453,
+  "champion_blend_dev_utility": 0.4154022091253276,
+  "signature_test_utility": 0.4145699762042179,
+  "trees_test_utility": 0.39677215339979377,
+  "signature_trees_blend_test_utility": 0.41847216842038787,
+  "champion_blend_test_utility": 0.42963009810819663,
+  "train": {
+    "utility": 0.5159778126923094,
+    "hour_sensitivity": 0.7179893638780936,
+    "fp_per_100_nonseptic_hours": 8.758651369218196,
+    "patients": 28235
+  }
+}

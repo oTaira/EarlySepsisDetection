@@ -7,6 +7,7 @@ and inside each hospital.
 
 from __future__ import annotations
 
+import csv
 import json
 from pathlib import Path
 
@@ -17,6 +18,7 @@ from torch.utils.data import DataLoader
 from dataset import (
     N_FEATURES,
     N_PHYSIO,
+    PROCESSED,
     StayDataset,
     collate,
     load_label_sequences,
@@ -89,8 +91,11 @@ def split_loss(model, loader, pos_weight, device) -> float:
 
 
 def hospital_names(split: str) -> list[str]:
-    names = [row["hospital"] for row in manifest_rows(split)]
-    return names
+    index = PROCESSED / f"{split}_index.csv"
+    if index.exists():
+        with index.open(newline="", encoding="utf-8") as handle:
+            return [row["hospital"] for row in csv.DictReader(handle)]
+    return [row["hospital"] for row in manifest_rows(split)]
 
 
 def by_hospital(label_seqs, probability_seqs, hospitals, threshold: float) -> dict:

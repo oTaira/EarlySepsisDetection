@@ -1,0 +1,406 @@
+{
+  "protocol": "Each model is trained strictly on source-hospital training stays, with early stopping and alarm threshold chosen strictly on source-hospital dev stays. Zero-shot transfer applies that frozen source threshold to target-hospital test stays; recalibrated transfer re-tunes only the single scalar cutoff on target-hospital dev stays.",
+  "note": "Pre-computed feature matrices used A+B training means for initial imputation before the first measurement; all model weights, early stopping, standardization for blending, and thresholds are strictly single-hospital.",
+  "regimes": {
+    "A_to_B": {
+      "cnn": {
+        "source_threshold": 0.6257525563240052,
+        "target_recal_threshold": 0.6544461178779601,
+        "in_site_test": {
+          "utility": 0.373530235162374,
+          "threshold": 0.6257525563240052,
+          "auprc": 0.1036832328645387,
+          "auroc": 0.7975488520497843,
+          "hour_sensitivity": 0.5859099804305283,
+          "fp_per_100_nonseptic_hours": 11.86903005358391,
+          "patients": 3048
+        },
+        "zero_shot_transfer_test": {
+          "utility": 0.24008015195474713,
+          "threshold": 0.6257525563240052,
+          "auprc": 0.057059183987650836,
+          "auroc": 0.7533703496508735,
+          "hour_sensitivity": 0.44868585732165206,
+          "fp_per_100_nonseptic_hours": 7.760373993927418,
+          "patients": 3000
+        },
+        "recalibrated_transfer_test": {
+          "utility": 0.24453234256611509,
+          "threshold": 0.6544461178779601,
+          "auprc": 0.057059183987650836,
+          "auroc": 0.7533703496508735,
+          "hour_sensitivity": 0.41989987484355445,
+          "fp_per_100_nonseptic_hours": 6.264398284254663,
+          "patients": 3000
+        },
+        "zero_shot_drop": 0.13345008320762686,
+        "recalibrated_drop": 0.1289978925962589
+      },
+      "window_clf": {
+        "source_threshold": 0.47950196266174316,
+        "target_recal_threshold": 0.47026376724243163,
+        "in_site_test": {
+          "utility": 0.41029853405273303,
+          "threshold": 0.47950196266174316,
+          "auprc": 0.12049807861937983,
+          "auroc": 0.8189666685717334,
+          "hour_sensitivity": 0.6900195694716242,
+          "fp_per_100_nonseptic_hours": 16.02566591597422,
+          "patients": 3048
+        },
+        "zero_shot_transfer_test": {
+          "utility": 0.3068191780250052,
+          "threshold": 0.47950196266174316,
+          "auprc": 0.0658189643086715,
+          "auroc": 0.8009266946296647,
+          "hour_sensitivity": 0.513767209011264,
+          "fp_per_100_nonseptic_hours": 7.292881584654682,
+          "patients": 3000
+        },
+        "recalibrated_transfer_test": {
+          "utility": 0.307912918240831,
+          "threshold": 0.47026376724243163,
+          "auprc": 0.0658189643086715,
+          "auroc": 0.8009266946296647,
+          "hour_sensitivity": 0.5306633291614519,
+          "fp_per_100_nonseptic_hours": 7.982071425128922,
+          "patients": 3000
+        },
+        "zero_shot_drop": 0.10347935602772784,
+        "recalibrated_drop": 0.10238561581190203
+      },
+      "window_utility": {
+        "source_threshold": -0.002546878720427984,
+        "target_recal_threshold": -0.006836278836972731,
+        "in_site_test": {
+          "utility": 0.417948946350402,
+          "threshold": -0.002546878720427984,
+          "auprc": 0.11908348348482617,
+          "auroc": 0.8182521053413199,
+          "hour_sensitivity": 0.598825831702544,
+          "fp_per_100_nonseptic_hours": 8.99860215888794,
+          "patients": 3048
+        },
+        "zero_shot_transfer_test": {
+          "utility": 0.32744995721054476,
+          "threshold": -0.002546878720427984,
+          "auprc": 0.07501226057815348,
+          "auroc": 0.8050098425743211,
+          "hour_sensitivity": 0.4899874843554443,
+          "fp_per_100_nonseptic_hours": 5.098077015759795,
+          "patients": 3000
+        },
+        "recalibrated_transfer_test": {
+          "utility": 0.336907470412657,
+          "threshold": -0.006836278836972731,
+          "auprc": 0.07501226057815348,
+          "auroc": 0.8050098425743211,
+          "hour_sensitivity": 0.5306633291614519,
+          "fp_per_100_nonseptic_hours": 6.500554243578004,
+          "patients": 3000
+        },
+        "zero_shot_drop": 0.09049898913985721,
+        "recalibrated_drop": 0.08104147593774497
+      },
+      "signature": {
+        "source_threshold": 0.001341172137033001,
+        "target_recal_threshold": -0.00041580133251736514,
+        "in_site_test": {
+          "utility": 0.415822559299603,
+          "threshold": 0.001341172137033001,
+          "auprc": 0.10801235704282684,
+          "auroc": 0.8228666425059112,
+          "hour_sensitivity": 0.6164383561643836,
+          "fp_per_100_nonseptic_hours": 10.397413993942688,
+          "patients": 3048
+        },
+        "zero_shot_transfer_test": {
+          "utility": 0.30650190987079645,
+          "threshold": 0.001341172137033001,
+          "auprc": 0.06954300271976599,
+          "auroc": 0.8091529203055449,
+          "hour_sensitivity": 0.5256570713391739,
+          "fp_per_100_nonseptic_hours": 7.932912429514675,
+          "patients": 3000
+        },
+        "recalibrated_transfer_test": {
+          "utility": 0.3046567450792126,
+          "threshold": -0.00041580133251736514,
+          "auprc": 0.06954300271976599,
+          "auroc": 0.8091529203055449,
+          "hour_sensitivity": 0.5350438047559449,
+          "fp_per_100_nonseptic_hours": 8.441852619403345,
+          "patients": 3000
+        },
+        "zero_shot_drop": 0.10932064942880654,
+        "recalibrated_drop": 0.1111658142203904
+      },
+      "combined_utility": {
+        "source_threshold": -0.0032564098288807557,
+        "target_recal_threshold": -0.010180585484503228,
+        "in_site_test": {
+          "utility": 0.4259022192812785,
+          "threshold": -0.0032564098288807557,
+          "auprc": 0.12454149014312388,
+          "auroc": 0.8215717803498291,
+          "hour_sensitivity": 0.6199608610567515,
+          "fp_per_100_nonseptic_hours": 9.965442261396287,
+          "patients": 3048
+        },
+        "zero_shot_transfer_test": {
+          "utility": 0.34210273643782974,
+          "threshold": -0.0032564098288807557,
+          "auprc": 0.09009165248213336,
+          "auroc": 0.8090327681337123,
+          "hour_sensitivity": 0.5168961201501877,
+          "fp_per_100_nonseptic_hours": 5.6041255000240975,
+          "patients": 3000
+        },
+        "recalibrated_transfer_test": {
+          "utility": 0.33778413241770805,
+          "threshold": -0.010180585484503228,
+          "auprc": 0.09009165248213336,
+          "auroc": 0.8090327681337123,
+          "hour_sensitivity": 0.5763454317897372,
+          "fp_per_100_nonseptic_hours": 8.495831124391536,
+          "patients": 3000
+        },
+        "zero_shot_drop": 0.08379948284344879,
+        "recalibrated_drop": 0.08811808686357048
+      },
+      "blend_equal": {
+        "source_threshold": 0.4093224224605428,
+        "target_recal_threshold": 0.38277249410598163,
+        "in_site_test": {
+          "utility": 0.4268413417489566,
+          "threshold": 0.4093224224605428,
+          "auprc": 0.12667932248842914,
+          "auroc": 0.8231994128603313,
+          "hour_sensitivity": 0.6853228962818004,
+          "fp_per_100_nonseptic_hours": 14.468626232818202,
+          "patients": 3048
+        },
+        "zero_shot_transfer_test": {
+          "utility": 0.3008036068379629,
+          "threshold": 0.4093224224605428,
+          "auprc": 0.0867027407804547,
+          "auroc": 0.7976651331745416,
+          "hour_sensitivity": 0.5075093867334167,
+          "fp_per_100_nonseptic_hours": 7.268784037784953,
+          "patients": 3000
+        },
+        "recalibrated_transfer_test": {
+          "utility": 0.2995220104781981,
+          "threshold": 0.38277249410598163,
+          "auprc": 0.0867027407804547,
+          "auroc": 0.7976651331745416,
+          "hour_sensitivity": 0.5168961201501877,
+          "fp_per_100_nonseptic_hours": 7.744951563930792,
+          "patients": 3000
+        },
+        "zero_shot_drop": 0.12603773491099368,
+        "recalibrated_drop": 0.1273193312707585
+      }
+    },
+    "B_to_A": {
+      "cnn": {
+        "source_threshold": 0.6857262206077578,
+        "target_recal_threshold": 0.6978055596351624,
+        "in_site_test": {
+          "utility": 0.35085474545492445,
+          "threshold": 0.6857262206077578,
+          "auprc": 0.10549033481034534,
+          "auroc": 0.8309762687631284,
+          "hour_sensitivity": 0.5538172715894869,
+          "fp_per_100_nonseptic_hours": 7.287098173405948,
+          "patients": 3000
+        },
+        "zero_shot_transfer_test": {
+          "utility": 0.3185126743357427,
+          "threshold": 0.6857262206077578,
+          "auprc": 0.07088924151430775,
+          "auroc": 0.7400605424271854,
+          "hour_sensitivity": 0.5542074363992172,
+          "fp_per_100_nonseptic_hours": 14.573464316222722,
+          "patients": 3048
+        },
+        "recalibrated_transfer_test": {
+          "utility": 0.31794512877939546,
+          "threshold": 0.6978055596351624,
+          "auprc": 0.07088924151430775,
+          "auroc": 0.7400605424271854,
+          "hour_sensitivity": 0.539334637964775,
+          "fp_per_100_nonseptic_hours": 13.530907820144444,
+          "patients": 3048
+        },
+        "zero_shot_drop": 0.03234207111918175,
+        "recalibrated_drop": 0.032909616675528996
+      },
+      "window_clf": {
+        "source_threshold": 0.6296344470977784,
+        "target_recal_threshold": 0.580682122707367,
+        "in_site_test": {
+          "utility": 0.4069736375211333,
+          "threshold": 0.6296344470977784,
+          "auprc": 0.12500082996795894,
+          "auroc": 0.8549751191902188,
+          "hour_sensitivity": 0.6157697121401752,
+          "fp_per_100_nonseptic_hours": 7.129018265940528,
+          "patients": 3000
+        },
+        "zero_shot_transfer_test": {
+          "utility": 0.32746106077573084,
+          "threshold": 0.6296344470977784,
+          "auprc": 0.08029080418555616,
+          "auroc": 0.7699542819308467,
+          "hour_sensitivity": 0.649706457925636,
+          "fp_per_100_nonseptic_hours": 20.17550671740312,
+          "patients": 3048
+        },
+        "recalibrated_transfer_test": {
+          "utility": 0.3171905222437142,
+          "threshold": 0.580682122707367,
+          "auprc": 0.08029080418555616,
+          "auroc": 0.7699542819308467,
+          "hour_sensitivity": 0.7103718199608611,
+          "fp_per_100_nonseptic_hours": 25.360138230954416,
+          "patients": 3048
+        },
+        "zero_shot_drop": 0.07951257674540246,
+        "recalibrated_drop": 0.08978311527741911
+      },
+      "window_utility": {
+        "source_threshold": -0.013952318610208432,
+        "target_recal_threshold": 0.00740633743946369,
+        "in_site_test": {
+          "utility": 0.3759001440230431,
+          "threshold": -0.013952318610208432,
+          "auprc": 0.1193185052728953,
+          "auroc": 0.8394663265046111,
+          "hour_sensitivity": 0.6633291614518148,
+          "fp_per_100_nonseptic_hours": 10.658826931418382,
+          "patients": 3000
+        },
+        "zero_shot_transfer_test": {
+          "utility": 0.3168507584241069,
+          "threshold": -0.013952318610208432,
+          "auprc": 0.11034919962013733,
+          "auroc": 0.7714263169780632,
+          "hour_sensitivity": 0.7444227005870842,
+          "fp_per_100_nonseptic_hours": 28.16843985400326,
+          "patients": 3048
+        },
+        "recalibrated_transfer_test": {
+          "utility": 0.3380713631273542,
+          "threshold": 0.00740633743946369,
+          "auprc": 0.11034919962013733,
+          "auroc": 0.7714263169780632,
+          "hour_sensitivity": 0.601174168297456,
+          "fp_per_100_nonseptic_hours": 15.87035023685641,
+          "patients": 3048
+        },
+        "zero_shot_drop": 0.05904938559893619,
+        "recalibrated_drop": 0.03782878089568892
+      },
+      "signature": {
+        "source_threshold": 0.001505645277699413,
+        "target_recal_threshold": 0.03779684340615486,
+        "in_site_test": {
+          "utility": 0.37889331858314673,
+          "threshold": 0.001505645277699413,
+          "auprc": 0.11171632783945765,
+          "auroc": 0.8451392662792832,
+          "hour_sensitivity": 0.6101376720901126,
+          "fp_per_100_nonseptic_hours": 8.451491638151236,
+          "patients": 3000
+        },
+        "zero_shot_transfer_test": {
+          "utility": 0.2508284129084801,
+          "threshold": 0.001505645277699413,
+          "auprc": 0.08249624174953914,
+          "auroc": 0.7448148437463066,
+          "hour_sensitivity": 0.7569471624266145,
+          "fp_per_100_nonseptic_hours": 34.84507261007999,
+          "patients": 3048
+        },
+        "recalibrated_transfer_test": {
+          "utility": 0.28957548610404205,
+          "threshold": 0.03779684340615486,
+          "auprc": 0.08249624174953914,
+          "auroc": 0.7448148437463066,
+          "hour_sensitivity": 0.6090019569471624,
+          "fp_per_100_nonseptic_hours": 20.83851052263726,
+          "patients": 3048
+        },
+        "zero_shot_drop": 0.1280649056746666,
+        "recalibrated_drop": 0.08931783247910469
+      },
+      "combined_utility": {
+        "source_threshold": -0.0009256142508668681,
+        "target_recal_threshold": 0.017343799071271742,
+        "in_site_test": {
+          "utility": 0.4007013296040405,
+          "threshold": -0.0009256142508668681,
+          "auprc": 0.12201080648106791,
+          "auroc": 0.8424742717686576,
+          "hour_sensitivity": 0.6239048811013768,
+          "fp_per_100_nonseptic_hours": 7.8345944382861825,
+          "patients": 3000
+        },
+        "zero_shot_transfer_test": {
+          "utility": 0.31311971902677427,
+          "threshold": -0.0009256142508668681,
+          "auprc": 0.10318679806325426,
+          "auroc": 0.7649858885698804,
+          "hour_sensitivity": 0.7150684931506849,
+          "fp_per_100_nonseptic_hours": 26.513357148404133,
+          "patients": 3048
+        },
+        "recalibrated_transfer_test": {
+          "utility": 0.32124987274763367,
+          "threshold": 0.017343799071271742,
+          "auprc": 0.10318679806325426,
+          "auroc": 0.7649858885698804,
+          "hour_sensitivity": 0.6078277886497064,
+          "fp_per_100_nonseptic_hours": 17.98652636483653,
+          "patients": 3048
+        },
+        "zero_shot_drop": 0.08758161057726621,
+        "recalibrated_drop": 0.07945145685640681
+      },
+      "blend_equal": {
+        "source_threshold": 1.0880446114912357,
+        "target_recal_threshold": 1.0745484785856578,
+        "in_site_test": {
+          "utility": 0.4210795466405055,
+          "threshold": 1.0880446114912357,
+          "auprc": 0.12904720712489048,
+          "auroc": 0.8582680918121878,
+          "hour_sensitivity": 0.6157697121401752,
+          "fp_per_100_nonseptic_hours": 6.42633379921924,
+          "patients": 3000
+        },
+        "zero_shot_transfer_test": {
+          "utility": 0.3593326885880082,
+          "threshold": 1.0880446114912357,
+          "auprc": 0.1066237747221783,
+          "auroc": 0.7779560502276096,
+          "hour_sensitivity": 0.6481409001956947,
+          "fp_per_100_nonseptic_hours": 17.751611400170848,
+          "patients": 3048
+        },
+        "recalibrated_transfer_test": {
+          "utility": 0.36028708133971327,
+          "threshold": 1.0745484785856578,
+          "auprc": 0.1066237747221783,
+          "auroc": 0.7779560502276096,
+          "hour_sensitivity": 0.6532289628180039,
+          "fp_per_100_nonseptic_hours": 18.073891434340297,
+          "patients": 3048
+        },
+        "zero_shot_drop": 0.0617468580524973,
+        "recalibrated_drop": 0.06079246530079224
+      }
+    }
+  }
+}

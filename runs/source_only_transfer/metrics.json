@@ -1,0 +1,170 @@
+{
+  "protocol": "Raw physiology only; source train medians and nonconstant columns; source dev L2 early stopping and utility cutoff; all six fits frozen before test. No target recalibration.",
+  "endpoints": "Official normalized utility; FP per 100 hours on never-septic stays; any alarm strictly before scorer-implied onset, and separately in [onset-12,onset), among all septic stays.",
+  "feature_groups": {
+    "values": [
+      "current",
+      "mean6",
+      "mean24",
+      "change6",
+      "change24"
+    ],
+    "cadence": [
+      "observed",
+      "count6",
+      "count24",
+      "hours_since_capped24"
+    ]
+  },
+  "paired_interval": "5000 paired bootstrap samples of whole stays per test hospital, fixed fitted models.",
+  "results": {
+    "A": {
+      "A": {
+        "values": {
+          "utility": 0.33033187417285964,
+          "fp_per_100": 18.71456861070125,
+          "warned_fraction": 0.8239700374531835,
+          "warned_12h_fraction": 0.7640449438202247,
+          "warned": 220,
+          "septic": 267,
+          "patients": 3048
+        },
+        "cadence": {
+          "utility": 0.31511758118701055,
+          "fp_per_100": 27.69181486371049,
+          "warned_fraction": 0.8876404494382022,
+          "warned_12h_fraction": 0.846441947565543,
+          "warned": 237,
+          "septic": 267,
+          "patients": 3048
+        },
+        "both": {
+          "utility": 0.3553598696935762,
+          "fp_per_100": 21.365613108643316,
+          "warned_fraction": 0.8539325842696629,
+          "warned_12h_fraction": 0.8164794007490637,
+          "warned": 228,
+          "septic": 267,
+          "patients": 3048
+        },
+        "both_minus_values": {
+          "delta": 0.02502799552071669,
+          "ci95": [
+            -0.004582112035722945,
+            0.05419239804276854
+          ]
+        }
+      },
+      "B": {
+        "values": {
+          "utility": 0.22371996910810107,
+          "fp_per_100": 10.199045737143958,
+          "warned_fraction": 0.6511627906976745,
+          "warned_12h_fraction": 0.5872093023255814,
+          "warned": 112,
+          "septic": 172,
+          "patients": 3000
+        },
+        "cadence": {
+          "utility": 0.06755306936066283,
+          "fp_per_100": 14.559737818690058,
+          "warned_fraction": 0.7267441860465116,
+          "warned_12h_fraction": 0.6162790697674418,
+          "warned": 125,
+          "septic": 172,
+          "patients": 3000
+        },
+        "both": {
+          "utility": 0.23749191174935808,
+          "fp_per_100": 7.66783941394766,
+          "warned_fraction": 0.6976744186046512,
+          "warned_12h_fraction": 0.6104651162790697,
+          "warned": 120,
+          "septic": 172,
+          "patients": 3000
+        },
+        "both_minus_values": {
+          "delta": 0.013771942641257385,
+          "ci95": [
+            -0.02447386651294756,
+            0.05231514945631408
+          ]
+        }
+      }
+    },
+    "B": {
+      "A": {
+        "values": {
+          "utility": 0.16990736027690231,
+          "fp_per_100": 33.959773239108486,
+          "warned_fraction": 0.8801498127340824,
+          "warned_12h_fraction": 0.8426966292134831,
+          "warned": 235,
+          "septic": 267,
+          "patients": 3048
+        },
+        "cadence": {
+          "utility": 0.09054387661610606,
+          "fp_per_100": 46.251067795293935,
+          "warned_fraction": 0.8689138576779026,
+          "warned_12h_fraction": 0.8089887640449438,
+          "warned": 232,
+          "septic": 267,
+          "patients": 3048
+        },
+        "both": {
+          "utility": 0.15897383691336786,
+          "fp_per_100": 41.62266055758329,
+          "warned_fraction": 0.9026217228464419,
+          "warned_12h_fraction": 0.8726591760299626,
+          "warned": 241,
+          "septic": 267,
+          "patients": 3048
+        },
+        "both_minus_values": {
+          "delta": -0.010933523363534568,
+          "ci95": [
+            -0.040633937375345604,
+            0.017098792387675303
+          ]
+        }
+      },
+      "B": {
+        "values": {
+          "utility": 0.2958003715377074,
+          "fp_per_100": 10.418815364595885,
+          "warned_fraction": 0.7325581395348837,
+          "warned_12h_fraction": 0.6627906976744186,
+          "warned": 126,
+          "septic": 172,
+          "patients": 3000
+        },
+        "cadence": {
+          "utility": 0.21835145797240513,
+          "fp_per_100": 10.533519687695792,
+          "warned_fraction": 0.7383720930232558,
+          "warned_12h_fraction": 0.5872093023255814,
+          "warned": 127,
+          "septic": 172,
+          "patients": 3000
+        },
+        "both": {
+          "utility": 0.31580496357678023,
+          "fp_per_100": 9.764325991614054,
+          "warned_fraction": 0.75,
+          "warned_12h_fraction": 0.6686046511627907,
+          "warned": 129,
+          "septic": 172,
+          "patients": 3000
+        },
+        "both_minus_values": {
+          "delta": 0.02000459203907409,
+          "ci95": [
+            -0.007745823255851993,
+            0.04928479414326953
+          ]
+        }
+      }
+    }
+  }
+}

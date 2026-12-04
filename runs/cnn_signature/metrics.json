@@ -1,0 +1,91 @@
+{
+  "features": "109 raw channels plus 47 signature clinical summaries and the 584-term joint path signature",
+  "dropped": "40 raw columns stored inside the signature file, and the 476 per-variable signatures",
+  "clip": 8.0,
+  "extra_channels": 631,
+  "input_channels": 740,
+  "raw_cnn_best_dev_utility": 0.37674329651457805,
+  "models": {
+    "cnn": {
+      "parameters": 500225,
+      "seed": 246,
+      "best_epoch": 8,
+      "threshold": 0.595,
+      "dev_utility": 0.35172085398696457,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.19493969444735,
+          "dev_loss": 1.1197107965377473,
+          "dev_utility": 0.2953015104796849,
+          "threshold": 0.5750000000000001
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.0958420011367285,
+          "dev_loss": 1.1024362846528726,
+          "dev_utility": 0.3318449709222906,
+          "threshold": 0.5750000000000001
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.045972102207781,
+          "dev_loss": 1.0781079518290526,
+          "dev_utility": 0.3358463760196718,
+          "threshold": 0.65
+        },
+        {
+          "epoch": 4,
+          "train_loss": 1.016996376754985,
+          "dev_loss": 1.0602907478037118,
+          "dev_utility": 0.3510932438234268,
+          "threshold": 0.595
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.9835531743838188,
+          "dev_loss": 1.0761013284705963,
+          "dev_utility": 0.340572967487609,
+          "threshold": 0.67
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.9617440546039852,
+          "dev_loss": 1.0878923500580893,
+          "dev_utility": 0.3496920494906531,
+          "threshold": 0.67
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.9266057531912706,
+          "dev_loss": 1.1381202392337866,
+          "dev_utility": 0.3462323874946348,
+          "threshold": 0.505
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.8989151130956222,
+          "dev_loss": 1.2129145119522469,
+          "dev_utility": 0.35172085398696457,
+          "threshold": 0.595
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.8815654130875842,
+          "dev_loss": 1.1633141578605586,
+          "dev_utility": 0.34009445376839387,
+          "threshold": 0.63
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.8553113509094554,
+          "dev_loss": 1.2946405935809568,
+          "dev_utility": 0.34273369501580864,
+          "threshold": 0.59
+        }
+      ]
+    }
+  },
+  "selected": null,
+  "test_scored": false
+}

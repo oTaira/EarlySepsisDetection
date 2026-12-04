@@ -7,6 +7,8 @@ window, kept to one small stack.
 
 from __future__ import annotations
 
+import math
+
 import torch
 from torch import nn
 import torch.nn.functional as F
@@ -152,6 +154,78 @@ class CausalAttentionBlock(nn.Module):
         return series.transpose(1, 2)
 
 
+class LocalCausalBlock(nn.Module):
+    def __init__(self, hidden: int, heads: int, dropout: float):
+        super().__init__()
+        self.attention = nn.MultiheadAttention(hidden, heads, dropout=dropout, batch_first=True)
+        self.norm_1 = nn.LayerNorm(hidden)
+        self.norm_2 = nn.LayerNorm(hidden)
+        self.expand = nn.Linear(hidden, hidden * 4)
+        self.project = nn.Linear(hidden * 4, hidden)
+        self.dropout = nn.Dropout(dropout)
+
+    def forward(self, x: torch.Tensor, attn_mask: torch.Tensor, key_padding_mask: torch.Tensor | None) -> torch.Tensor:
+        normalized = self.norm_1(x)
+        updated, _ = self.attention(
+            normalized,
+            normalized,
+            normalized,
+            attn_mask=attn_mask,
+            key_padding_mask=key_padding_mask,
+            need_weights=False,
+        )
+        x = x + self.dropout(updated)
+        normalized = self.norm_2(x)
+        mixed = self.project(self.dropout(F.gelu(self.expand(normalized))))
+        return x + mixed
+
+
+class LocalCausalTransformer(nn.Module):
+    """Each hour attends only to itself and a short trailing window.
+
+    The full-stay attention model can look back hundreds of hours. This one
+    cannot. The window is the same length as the tree features that catch
+    the first hours of a stay.
+    """
+
+    def __init__(self, in_features: int, hidden: int = 64, heads: int = 4, n_layers: int = 2, dropout: float = 0.4, window: int = 12):
+        super().__init__()
+        if window < 1:
+            raise ValueError("window must cover the current hour")
+        self.window = window
+        self.hidden = hidden
+        self.receptive_field = 1 + n_layers * (window - 1)
+        self.project = nn.Linear(in_features, hidden)
+        self.blocks = nn.ModuleList(LocalCausalBlock(hidden, heads, dropout) for _ in range(n_layers))
+        self.norm = nn.LayerNorm(hidden)
+        self.head = nn.Linear(hidden, 1)
+        self.dropout = nn.Dropout(dropout)
+
+    def _positions(self, length: int, device: torch.device) -> torch.Tensor:
+        position = torch.arange(length, device=device, dtype=torch.float32)
+        frequency = torch.exp(torch.arange(0, self.hidden, 2, device=device, dtype=torch.float32) * -(math.log(10000.0) / self.hidden))
+        angles = position[:, None] * frequency[None, :]
+        encoding = torch.zeros(length, self.hidden, device=device)
+        encoding[:, 0::2] = torch.sin(angles)
+        encoding[:, 1::2] = torch.cos(angles)
+        return encoding
+
+    def _mask(self, length: int, device: torch.device) -> torch.Tensor:
+        index = torch.arange(length, device=device)
+        age = index[:, None] - index[None, :]
+        return (age < 0) | (age >= self.window)
+
+    def forward(self, x: torch.Tensor, pad_mask: torch.Tensor | None = None) -> torch.Tensor:
+        series = self.dropout(self.project(x.transpose(1, 2)))
+        length = series.shape[1]
+        series = series + self._positions(length, series.device)
+        attn_mask = self._mask(length, series.device)
+        key_padding_mask = None if pad_mask is None else ~pad_mask
+        for block in self.blocks:
+            series = block(series, attn_mask, key_padding_mask)
+        return self.head(self.norm(series)).squeeze(-1)
+
+
 class CausalAttentionNet(nn.Module):
     """A causal convolution mixes every feature, then attention mixes any past hour."""
 
@@ -254,6 +328,7 @@ class PhysioGAT(nn.Module):
 
     Node features are the current value, the observation mask, and the time
     since the last measurement. A static vector is concatenated after pooling.
+    predict_values adds a head that reconstructs each variable from its node.
     """
 
     def __init__(
@@ -266,6 +341,7 @@ class PhysioGAT(nn.Module):
         activation: nn.Module | None = None,
         negative_slope: float = 0.2,
         pool: str = "mean",
+        predict_values: bool = False,
     ):
         super().__init__()
         if n_layers < 2:
@@ -282,12 +358,13 @@ class PhysioGAT(nn.Module):
         self.activation = nn.ELU() if activation is None else activation
         self.dropout = nn.Dropout(dropout)
         self.head = nn.Linear(hidden + static, 1)
+        self.value_head = nn.Linear(hidden, 1) if predict_values else None
         self.hidden = hidden
         self.heads = heads
         self.n_layers = n_layers
         self.pool = pool
 
-    def forward(self, x: torch.Tensor, edge_index: torch.Tensor) -> torch.Tensor:
+    def forward(self, x: torch.Tensor, edge_index: torch.Tensor):
         values = x[:, :34]
         observed = x[:, 34:68]
         since = x[:, 68:102]
@@ -303,4 +380,9 @@ class PhysioGAT(nn.Module):
             hidden = self.dropout(self.activation(layer(hidden, adjacency)))
         hidden = self.layers[-1](hidden, adjacency)
         pooled = hidden.mean(dim=2) if self.pool == "mean" else hidden.max(dim=2).values
-        return self.head(torch.cat((pooled, context), dim=-1)).squeeze(-1)
+        logits = self.head(torch.cat((pooled, context), dim=-1)).squeeze(-1)
+        if self.value_head is None:
+            return logits
+        # (batch, time, variables) -> (batch, variables, time), matching the input layout.
+        predicted = self.value_head(hidden).squeeze(-1).transpose(1, 2)
+        return logits, predicted

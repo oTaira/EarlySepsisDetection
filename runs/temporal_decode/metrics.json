@@ -1,0 +1,161 @@
+{
+  "champion_dev_utility": 0.4154022091253276,
+  "champion_test_utility": 0.42963009810819663,
+  "ema_grid": [
+    {
+      "alpha": 1.0,
+      "threshold": 0.5391442216993361,
+      "dev_utility": 0.415402209125327
+    },
+    {
+      "alpha": 0.85,
+      "threshold": 0.5537112552354989,
+      "dev_utility": 0.4115475586433005
+    },
+    {
+      "alpha": 0.7,
+      "threshold": 0.4915665634847254,
+      "dev_utility": 0.4096936107099646
+    },
+    {
+      "alpha": 0.55,
+      "threshold": 0.5010024478241275,
+      "dev_utility": 0.40563600171734127
+    },
+    {
+      "alpha": 0.4,
+      "threshold": 0.5190525741706801,
+      "dev_utility": 0.40028570313414785
+    },
+    {
+      "alpha": 0.3,
+      "threshold": 0.5198480012907949,
+      "dev_utility": 0.39220249014480313
+    },
+    {
+      "alpha": 0.2,
+      "threshold": 0.5814334761899916,
+      "dev_utility": 0.3794824557979783
+    },
+    {
+      "alpha": 0.15,
+      "threshold": 0.585764596337838,
+      "dev_utility": 0.3708832598259241
+    }
+  ],
+  "hysteresis_raw": {
+    "on_threshold": 0.5427883436610939,
+    "off_threshold": 0.5427883436610939,
+    "dev_utility": 0.41464189532024515
+  },
+  "hysteresis_ema": {
+    "on_threshold": 0.5427883436610939,
+    "off_threshold": 0.5427883436610939,
+    "dev_utility": 0.41464189532024515,
+    "alpha": 1.0
+  },
+  "signature_ema_dev": [
+    {
+      "alpha": 1.0,
+      "threshold": -0.00122176599688828,
+      "dev_utility": 0.3946739003161469
+    },
+    {
+      "alpha": 0.85,
+      "threshold": 0.0005986457983739274,
+      "dev_utility": 0.39714296865852233
+    },
+    {
+      "alpha": 0.7,
+      "threshold": -0.0018700930754510132,
+      "dev_utility": 0.3963787518051599
+    },
+    {
+      "alpha": 0.55,
+      "threshold": -0.0013796544183326538,
+      "dev_utility": 0.39465516568439957
+    },
+    {
+      "alpha": 0.4,
+      "threshold": -0.004114710735588673,
+      "dev_utility": 0.3913898754927599
+    },
+    {
+      "alpha": 0.3,
+      "threshold": -0.005032889046518311,
+      "dev_utility": 0.38359470746653146
+    },
+    {
+      "alpha": 0.2,
+      "threshold": -0.007353175631196736,
+      "dev_utility": 0.3735443581437103
+    },
+    {
+      "alpha": 0.15,
+      "threshold": -0.006338011468878739,
+      "dev_utility": 0.36513875336637913
+    }
+  ],
+  "selected": {
+    "kind": "ema",
+    "config": {
+      "alpha": 1.0,
+      "threshold": 0.5391442216993361,
+      "dev_utility": 0.415402209125327
+    }
+  },
+  "dev": {
+    "utility": 0.4154022091253276,
+    "auprc": 0.12276617000796115,
+    "auroc": 0.8432772924787513,
+    "hour_sensitivity": 0.6703113857855955,
+    "fp_per_100_nonseptic_hours": 11.714923775244758,
+    "patients": 6053
+  },
+  "test": {
+    "utility": 0.42963009810819663,
+    "auprc": 0.1225288659537404,
+    "auroc": 0.8450607157220064,
+    "hour_sensitivity": 0.6845653744281243,
+    "fp_per_100_nonseptic_hours": 11.805901499799285,
+    "patients": 6048
+  },
+  "hospitals": {
+    "dev": {
+      "A": {
+        "utility": 0.40693063034526467,
+        "auprc": 0.10989663256777149,
+        "auroc": 0.8115399100652047,
+        "hour_sensitivity": 0.6890527950310559,
+        "fp_per_100_nonseptic_hours": 16.2753603454648,
+        "patients": 3052
+      },
+      "B": {
+        "utility": 0.42899755998373296,
+        "auprc": 0.15255297571136253,
+        "auroc": 0.8760639660951742,
+        "hour_sensitivity": 0.6407112201103617,
+        "fp_per_100_nonseptic_hours": 7.189391087818861,
+        "patients": 3001
+      }
+    },
+    "test": {
+      "A": {
+        "utility": 0.440625318130917,
+        "auprc": 0.1204128884724623,
+        "auroc": 0.8303681112215324,
+        "hour_sensitivity": 0.7185909980430528,
+        "fp_per_100_nonseptic_hours": 16.219810514871476,
+        "patients": 3048
+      },
+      "B": {
+        "utility": 0.4115948986620462,
+        "auprc": 0.13236658353258837,
+        "auroc": 0.8558062666905264,
+        "hour_sensitivity": 0.630162703379224,
+        "fp_per_100_nonseptic_hours": 7.423008337751217,
+        "patients": 3000
+      }
+    }
+  }
+}

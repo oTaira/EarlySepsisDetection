@@ -1,0 +1,102 @@
+{
+  "model": "5-fold patient-CV depth-wise XGBoost utility regressor on 1,376 combined features",
+  "folds": 5,
+  "iterations": [
+    162,
+    269,
+    154,
+    98,
+    187
+  ],
+  "mean_iteration": 174.0,
+  "threshold": 0.0010443466695025515,
+  "oof_train": {
+    "utility": 0.4036195225503319,
+    "threshold": 0.0010443466695025515,
+    "auprc": 0.12273417646437712,
+    "auroc": 0.8337969005783842,
+    "hour_sensitivity": 0.6071793822867662,
+    "fp_per_100_nonseptic_hours": 9.10367159454175,
+    "patients": 28235
+  },
+  "dev": {
+    "utility": 0.40476874438936855,
+    "threshold": 0.0010443466695025515,
+    "auprc": 0.12628651676760133,
+    "auroc": 0.8406367918000278,
+    "hour_sensitivity": 0.6199191823151889,
+    "fp_per_100_nonseptic_hours": 9.417765914672842,
+    "patients": 6053
+  },
+  "test": {
+    "utility": 0.4225008498493994,
+    "threshold": 0.0010443466695025515,
+    "auprc": 0.13301417646706978,
+    "auroc": 0.8412611394323639,
+    "hour_sensitivity": 0.6359258367445221,
+    "fp_per_100_nonseptic_hours": 9.324775949042614,
+    "patients": 6048
+  },
+  "hospitals": {
+    "oof_train": {
+      "A": {
+        "utility": 0.41481611561247655,
+        "threshold": 0.0010443466695025515,
+        "auprc": 0.11765038129777124,
+        "auroc": 0.8156072063160577,
+        "hour_sensitivity": 0.6145772594752187,
+        "fp_per_100_nonseptic_hours": 10.907206044007618,
+        "patients": 14236
+      },
+      "B": {
+        "utility": 0.3856675149837844,
+        "threshold": 0.0010443466695025515,
+        "auprc": 0.1293656603869186,
+        "auroc": 0.8482837111510291,
+        "hour_sensitivity": 0.5954178254535824,
+        "fp_per_100_nonseptic_hours": 7.3289230346084615,
+        "patients": 13999
+      }
+    },
+    "dev": {
+      "A": {
+        "utility": 0.39057586316122916,
+        "threshold": 0.0010443466695025515,
+        "auprc": 0.11374512695622656,
+        "auroc": 0.8054653152450544,
+        "hour_sensitivity": 0.6129658385093167,
+        "fp_per_100_nonseptic_hours": 11.996926608181447,
+        "patients": 3052
+      },
+      "B": {
+        "utility": 0.4275457503050019,
+        "threshold": 0.0010443466695025515,
+        "auprc": 0.14455739613929708,
+        "auroc": 0.8759909962016659,
+        "hour_sensitivity": 0.630901287553648,
+        "fp_per_100_nonseptic_hours": 6.858345156402312,
+        "patients": 3001
+      }
+    },
+    "test": {
+      "A": {
+        "utility": 0.4416318843530487,
+        "threshold": 0.0010443466695025515,
+        "auprc": 0.13314456349883577,
+        "auroc": 0.8270495567085743,
+        "hour_sensitivity": 0.6563600782778864,
+        "fp_per_100_nonseptic_hours": 11.542867127436514,
+        "patients": 3048
+      },
+      "B": {
+        "utility": 0.39112066626312336,
+        "threshold": 0.0010443466695025515,
+        "auprc": 0.1330773853018209,
+        "auroc": 0.8518897467374911,
+        "hour_sensitivity": 0.6032540675844806,
+        "fp_per_100_nonseptic_hours": 7.122270952817003,
+        "patients": 3000
+      }
+    }
+  }
+}

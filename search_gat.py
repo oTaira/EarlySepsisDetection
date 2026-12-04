@@ -152,7 +152,8 @@ def predict_ordered(model, dataset: StayDataset, batch_size: int, edge_index, de
     for start in range(0, len(order), batch_size):
         chosen = order[start : start + batch_size]
         features, _labels, mask = collate([dataset[int(index)] for index in chosen])
-        logits = model(features.to(device, non_blocking=True), edge_index)
+        output = model(features.to(device, non_blocking=True), edge_index)
+        logits = output[0] if isinstance(output, tuple) else output
         probabilities = torch.sigmoid(logits).cpu().numpy()
         valid = mask.numpy()
         for row, index in enumerate(chosen):
